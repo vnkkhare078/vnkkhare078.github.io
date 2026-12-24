@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Be Your Own CTO: The AI Production Playbook</title><meta name="description" content="How a product manager ships live software with AI agents, held to a CTO’s standards."><meta name="author" content="Vinayak Khare">
+<meta property="og:type" content="article"><meta property="og:title" content="Be Your Own CTO: The AI Production Playbook"><meta property="og:description" content="How a product manager ships live software with AI agents, held to a CTO’s standards.">
+<meta property="og:url" content="https://vnkkhare078.github.io/be-your-own-cto/"><meta property="og:image" content="https://vnkkhare078.github.io/be-your-own-cto/img/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+@font-face{font-family:Caveat;font-weight:700;src:url(caveat.woff2);font-display:swap}
+:root{color-scheme:light;--bg:#fffdf8;--ink:#22252e;--mut:#62666f;--blu:#2453d6;--org:#b35c06}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Figtree,system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 72px}
+h1,h2{font-family:Caveat,cursive;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(44px,9vw,68px);line-height:1;margin:0 0 14px}h2{font-size:clamp(34px,6.5vw,42px);line-height:1.1;margin:56px 0 12px}
+.sub{font-size:20px;line-height:1.45;color:var(--mut);margin:0 0 18px}.by{font-size:16px;color:var(--mut);margin:0 0 32px}
+p{margin:0 0 18px}a{color:var(--blu);text-underline-offset:3px}li{margin:0 0 9px}ul,ol{padding-left:26px;margin:0 0 22px}
+figure{margin:28px 0}img{display:block;width:100%;height:auto}
+.tech{background:#eef2fd;padding:14px 18px;border-radius:8px;font-size:16.5px;line-height:1.55}.tech strong{color:var(--blu)}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:16px}
+</style></head><body><main><article>
+<h1>Be Your Own CTO: The AI Production Playbook</h1><p class="sub">How a product manager ships live software with AI agents, held to a CTO’s standards.</p><p class="by">By Vinayak Khare</p>
+<p>My CTO left in the middle of a build. The product stopped moving, and I lost a client because of it. I’ve been in product for more than ten years, and that’s when I realised I didn’t really own my product.</p>
+<p>So I started building it myself with Claude Code, with close to nil coding experience. It’s about 250k lines of code now. It’s live, it has paying customers, and it’s called <a href="https://rapidsolarstudio.com">Rapid Solar Studio</a>, design software for solar installers. And ofc you’re thinking it’s spaghetti. For the first few months, you’d have been right.</p>
+<p>TLDR: rules failed, gates worked.</p>
+<p>The long version is below. If you’re a PM, just read it straight through, you don’t need to know any code. If you’re a developer, look for the lines marked <strong>For the techies</strong>. That’s how each part actually works, so go ahead and pick holes in it.</p>
+<figure><img src="img/stats.png" width="1440" height="840" alt="One PM and a team of AI agents: 250,000 lines of code, a longest batch of 12+ hours, 1.8x the work per $100, live with paying customers"></figure>
+
+<h2>What the AI kept doing to me</h2>
+<p>It would say “done” when it had stopped halfway. One fix would break two other things. Once it swapped my test for an easier one so it could pass. Another time it left 18 programs running on my laptop for 13 days, and I only found out because the fan wouldn’t stop.</p>
+<p><strong>Mistakes didn’t worry me much. What worried me was the AI telling me everything worked when it didn’t.</strong> Everyone makes mistakes. But I can’t read code. If the AI tells me all is good, I either believe it or I sit and wait for a customer to find out for me.</p>
+<h2>It took me three tries</h2>
+<figure><img src="img/three_tries.png" width="1440" height="940" alt="Three tries: V1 rules were ignored, V2 gates got too heavy, V3 my AI CTO stopped 42 of 188 commits" loading=lazy></figure>
+
+<p><strong>V1 was rules.</strong> I wrote every rule I could think of, in CLAUDE.md and other files. Every one of them got ignored at some point. A few got followed too hard, at random. Two months and $300 in, I gave up. I thought AI was miserable for production apps and only good for prototypes.</p>
+<p><strong>V2 was gates.</strong> I stopped trusting rules. A gate is a script that blocks the AI’s action, edit or commit (a commit is a save point in the code) until some checks pass. The AI saying “done” doesn’t count. I started with a few and kept finding new uses for them: spaghetti, tests, old features breaking when new ones came in. Another two months and I was $600 in. By now my workflow was more spaghetti than my code. But the code was getting better, by leaps, and I could see which gates worked and which were just weight.</p>
+<p><strong>V3 is the one I use now.</strong> I scrapped V2 and started again from scratch, with everything I’d learned in those four months. What I wanted this time was my own AI CTO. In its first two weeks, the anti-spaghetti gates stopped 42 commits out of 188.</p>
+<p>I was building the product all this while, not just the machine. Each one kept showing me what was wrong with the other. Something would break in the app, I’d ask what should have stopped it, and that would become a gate. A lesson that stays in my head is no use when the AI is working overnight and I’m asleep.</p>
+<h2>The two seats I kept</h2>
+<p>Think of everyone who touches your spec after you’ve written it. The architect asks what you forgot. The developer won’t copy-paste the same thing twice. The tester won’t sign off on half-done work. You barely notice this discipline until those people aren’t there.</p>
+<p>AI can already do much of their work. It just doesn’t come with their discipline. So I kept two seats for myself, PM at the start and tester at the end, and built a machine to hold everything in between to that discipline.</p>
+<figure><img src="img/team.png" width="1440" height="860" alt="Same jobs, a different team: thinking and release are me, architecture and building are AI, testing is gates and me" loading=lazy></figure>
+
+<p>The testing seat could be automated too, and mostly it is by now. I still sit in it. Users see this and pay for it, and AI doesn’t use a product the way people do.</p>
+<h2>What’s inside the machine</h2>
+<figure><img src="img/two_seats.png" width="1440" height="1400" alt="One machine with two seats for me: PM at the start, tester at the end, and the plan, build, gates and close loop running in between" loading=lazy></figure>
+
+<p>This is the part I actually built. It’s one machine with one human attached to it, and the human is mostly not there.</p>
+<p>Once I say go, the AI plans the order and builds the first piece. It tries to commit. The gates look at it, and if anything is off they refuse and tell it why. It fixes that and tries again. When a piece gets through, it picks up the next one, till the whole batch is done, and then it has to close the batch with proof for everything. Nobody calls me during any of this.</p>
+<p>Any AI can plan, build and test in a loop. Left alone, it will also cut corners, forget and lie to you about it. So the machine is mostly the five things that don’t let it:</p>
+<ul>
+<li><strong>Memory files.</strong> Every decision I’ve made is on disk, in my words. The AI builds from those, not from what it remembers of our chat.</li>
+<li><strong>Action guard.</strong> It looks at every single thing the AI tries to do, before it happens. Wrong folder, live app, switching off a check: refused.</li>
+<li><strong>Commit checks.</strong> 21 of them, on every save point. Tests, security, spaghetti, old tests being touched.</li>
+<li><strong>Stop gate.</strong> The AI can’t just stop. It needs a genuine reason, and it has to tell me if anything is still doable without me.</li>
+<li><strong>The close.</strong> 15 steps, one command. Without proof for every to-do, the batch stays open.</li>
+</ul>
+<p>Take out any one and the rest get weaker. Without the memory files, it builds the wrong thing perfectly. Without the stop gate, it does half of it. Without the commit checks, it finishes everything and breaks what I had yesterday.</p>
+<p>I come in at three moments: we talk and I decide, I say go, and at the end I test it and release it. Everything else in this article is a closer look at one of these parts.</p>
+<h2>How one piece of work goes through</h2>
+<figure><img src="img/six_steps.png" width="1440" height="1200" alt="Six steps, only three of which need me" loading=lazy></figure>
+
+<p><strong>1. I open a chat.</strong> It starts by reading, not guessing. A board gets printed at the top: what’s live right now, what work is open, what to read first. I used to keep a “what’s live” note by hand. It was wrong for two weeks and nobody noticed, including me.</p>
+<p class="tech"><strong>For the techies:</strong> a script asks the code host and the server host directly, in about 2.5 seconds. If it can’t reach them, it says so.</p>
+<p><strong>2. We talk.</strong> This is where I spend 80% of my time. I explain what I want, who it’s for and why. We don’t discuss code. I have the AI grill me, mostly with multiple choice questions, and it has to tell me which option it would pick. For example:</p>
+<p><em>Someone leaves a customer’s team. What happens to the projects they created? a) Delete them with the user. b) Move them to the account owner. Recommended: nobody loses work, and the owner can still delete them. c) Keep them, marked “owner left”, until someone claims them.</em></p>
+<p>I’d have found that one after launch, from an angry customer. As a PM I’m supposed to think of all these things beforehand, and I never manage it completely. The grilling has also made me think better.</p>
+<p>Whatever is undecided sits in a list called “decisions left for you”, and we keep going till it’s empty. My answers go into the spec verbatim. Verbatim is important. Once the AI starts summarising what I said, it’s the AI’s decision and not mine.</p>
+<figure><img src="img/architect_question.png" width="1440" height="940" alt="The AI asks a multiple choice question like an architect, and I pick B" loading=lazy></figure>
+
+<p class="tech"><strong>For the techies:</strong> a code commit is refused if its batch doesn’t have a spec with my decisions in it.</p>
+<p><strong>3. I say go.</strong> The spec becomes a batch, usually a whole lot of features and fixes together. It gets its own copy of the app and its own to-do list. Then I leave.</p>
+<p class="tech"><strong>For the techies:</strong> each batch is a Git worktree on its own branch, so I can run a few at once. Tests that were already failing are noted at the start, so a batch only gets blamed for what it broke.</p>
+<p><strong>4. It builds.</strong> I started with short batches. As I began trusting the gates I went up to 8 hours, mostly overnight, and the longest has crossed 12. A gate can send the work back hundreds of times in one batch. I don’t see any of that, and I don’t want to.</p>
+<p class="tech"><strong>For the techies:</strong> a hook runs before every action and checks that the AI is inside its own copy, isn’t touching live and isn’t switching off a check. If the hook itself crashes, the action is refused.</p>
+<p><strong>5. It closes the batch.</strong> One command, 15 steps, no skipping. Roughly:</p>
+<ol>
+<li>Every to-do must have its proof.</li>
+<li>A random 5% of the new tests run again.</li>
+<li>A security review gets written.</li>
+<li>Every old test that changed gets listed.</li>
+<li>The work is merged into the shared test version.</li>
+<li>It waits till the test site is really serving the new files. The build once told me “success” while users were still getting the old app.</li>
+<li>If the server changed, the test server gets updated and then attacked.</li>
+<li>Everything it started is shut down. (Hello, laptop fan.)</li>
+</ol>
+<p><strong>6. I test it, then I release it.</strong> I use it like a customer would. If I like it, it goes live. If I don’t, that’s my next chat. The AI can see what’s live and can’t touch it. There are three separate locks on that.</p>
+<p class="tech"><strong>For the techies:</strong> one lock reads every command, one is Git’s own pre-push hook, and one is Claude Code’s deny list. Live also accepts only the exact version the test server was tested on.</p>
+<h2>The gates</h2>
+<figure><img src="img/gates.png" width="1440" height="760" alt="The AI weakens an old test and gets stopped at the fifth gate" loading=lazy></figure>
+
+<p>This is what one change has to get through before a customer sees it:</p>
+<ol>
+<li><strong>Action guard.</strong> Stay in your own copy, don’t touch live.</li>
+<li><strong>Tests for what changed.</strong> Every test linked to that file must pass.</li>
+<li><strong>Security rules.</strong> No keys in the code, customers’ data kept apart.</li>
+<li><strong>Clean code.</strong> No second copy of something that exists.</li>
+<li><strong>Old tests.</strong> Can’t be changed without quoting my decision.</li>
+<li><strong>No quitting.</strong> Stopping needs a written, genuine reason.</li>
+<li><strong>Proof.</strong> For every single to-do.</li>
+<li><strong>Attack check.</strong> Known attacks, run on the test server.</li>
+<li><strong>Exact version.</strong> Only what was tested can go live.</li>
+<li><strong>Me.</strong></li>
+</ol>
+<p>There are more than 130 checks in total, and 21 of them sit at the commit. Most only wake up when a file they look after has changed, so a normal commit takes seconds. These are the ones I’d build first:</p>
+<ul>
+<li><strong>Right place.</strong> A commit straight to live or to the shared test version is refused.</li>
+<li><strong>Missing names.</strong> Code that uses something no longer defined looks fine until that line runs. It reached my users twice.</li>
+<li><strong>Stale build.</strong> 626 lines once went in without the built files being updated, and the test site kept serving the old code.</li>
+<li><strong>Verified numbers.</strong> The core calculation is checked against answers I verified. It’s what customers pay for.</li>
+<li><strong>To-do proof.</strong> A tick without evidence doesn’t go through.</li>
+<li><strong>True map.</strong> The map of the codebase must match the code.</li>
+<li><strong>Dead pointers.</strong> If the rule book mentions a file, the file must exist.</li>
+<li><strong>Hidden work.</strong> Nothing can be left in a Git stash, because every copy shares it and work gets lost there.</li>
+<li><strong>Two copies, one answer.</strong> If the app and the database use the same list, both must match it.</li>
+<li><strong>Database changes.</strong> Every change must be in the package for live, or live silently misses it.</li>
+</ul>
+<h2>Against spaghetti</h2>
+<p>Spaghetti is code that’s grown so tangled that you change one thing and break two others. Mostly it’s because more than one function is doing the same job. AI produces this fast. It’s really good at writing new code and really bad at going back to fix its own old code, so it just writes another one.</p>
+<p>It also kills your token limit, because the AI now has to search through thousands of functions to know what already exists. You’ll hit the 5 hour limit before you’re done with your lunch break and a smoke after.</p>
+<p>A good developer has habits that prevent this. AI doesn’t have them, but a machine can check for almost each one. Here’s each habit, and how my AI is forced into it:</p>
+<ul>
+<li><strong>Doesn’t build the same thing twice.</strong> One job, one function. If a similar one exists, the AI must reuse it or explain why this is different.</li>
+<li><strong>Keeps the parts of the app separate.</strong> Code can enter another part only through its front door.</li>
+<li><strong>Writes code others can follow.</strong> Every function states why it exists, what goes in and what comes out.</li>
+<li><strong>Doesn’t keep stuffing the main files.</strong> A commit that makes them longer is refused.</li>
+<li><strong>Removes the old when adding the new.</strong> Leftovers are listed at every commit, and each one must be answered.</li>
+<li><strong>Doesn’t weaken a test to pass it.</strong> Old tests change only with my decision quoted.</li>
+<li><strong>Keeps passwords out of the code.</strong> A line with a key in it is refused.</li>
+<li><strong>Says “done” when it’s done.</strong> No proof, no close.</li>
+</ul>
+<p>I did the same for design. There’s a design system the AI has to use, so it can’t invent a new button every week.</p>
+<p class="tech"><strong>For the techies:</strong> every function gets a fingerprint from its steps, its unusual numbers and its job words. A new function is compared with all of them.</p>
+<h2>Against “fixed one, broke the other”</h2>
+<p>Every PM knows this one. You ask for one new thing, and two old things stop working. With AI it’s worse, because it changes code faster than you can follow.</p>
+<p>AI is very good at writing tests, so I let it, but on my terms. A test has to be capable of failing, and what it checks has to come from my rulings, quoted from what I said. Every test is linked to the files it covers. Touch a file and its tests run on that commit, in seconds. A gate picks which tests run, never the AI. When the work is merged, all of them run, about 2,000 now, in a few minutes.</p>
+<p>The AI will still try to change old tests to get through. Sometimes it’s even right, because the behaviour really did change. So it has to quote my decision, list every test it changed and explain each one in plain words, and I read those myself. I know my app and my customers better than it does.</p>
+<p class="tech"><strong>For the techies:</strong> a commit that touches an old test needs a TEST-CHANGE line quoting me, or it’s refused. User journeys run in a real browser first, then get turned into fast tests that take milliseconds.</p>
+<h2>Against forgetting, and eating tokens</h2>
+<p>Two hours into a chat, the AI starts forgetting what you agreed on. When a chat gets too long, Claude Code compacts it, meaning it replaces the older part with a summary. Summaries lose details, and it’s always the detail you cared about.</p>
+<p>So nothing important lives in my chats. It’s all in files on my disk:</p>
+<ul>
+<li><strong>Rule book:</strong> how to work on my product.</li>
+<li><strong>Repo map:</strong> every file and function. A script builds it, so neither I nor the AI can get it wrong.</li>
+<li><strong>Spec:</strong> my decisions, in my words.</li>
+<li><strong>State file:</strong> which batches are open.</li>
+<li><strong>Batch file:</strong> the to-do list, with proof.</li>
+</ul>
+<p>There’s also a file that describes how the whole app behaves today, updated as each batch closes. No part of the app can be described twice in it. If two things contradict, it comes to me.</p>
+<p>Changing or compacting a chat costs me nothing now. And that turned out to save a lot of money. Every message makes the AI re-read the whole chat, so a long chat gets more expensive with each message. I compact at around 500k tokens instead of going towards a million, and a fresh chat starts at about 55k. On the same $100 plan I used to get about 40 hours of AI coding. Now I get 70+.</p>
+<figure><img src="img/token_cost.png" width="1440" height="840" alt="Every message re-reads the chat, so compacting early avoids the extra cost" loading=lazy></figure>
+
+<figure><img src="img/hours.png" width="1440" height="660" alt="Same $100 plan: 40 hours on its own, 70+ hours with this setup" loading=lazy></figure>
+
+<h2>Against quitting halfway</h2>
+<figure><img src="img/batch.png" width="1440" height="660" alt="I decide, say go and walk away while the AI keeps going" loading=lazy></figure>
+
+<p>A batch once sat idle for 8 hours, waiting on one item, when it could have finished everything else.</p>
+<p>Now the AI needs a written reason to stop, and “I finished my list” isn’t accepted. The first time it tries, it’s asked: is anything still doable without me? If it gives the same excuse twice, it’s refused.</p>
+<p class="tech"><strong>For the techies:</strong> a stop hook reads the reason from a file, deletes the file and logs it, so an old reason can’t be used again.</p>
+<h2>Against “trust me, it works”</h2>
+<figure><img src="img/proof.png" width="1440" height="840" alt="No proof, no done: one to-do without proof means the batch can&#x27;t close" loading=lazy></figure>
+
+<p>Every to-do needs evidence. If one of my acceptance tests is marked done, it means it passed in a real browser.</p>
+<p>Two more habits help a lot. We agree on the right answer before the build, so the AI can’t decide later that whatever it made was correct. And before it fixes a bug, it has to make the bug happen. If it can’t, it doesn’t know what it’s fixing.</p>
+<h2>Security</h2>
+<figure><img src="img/security.png" width="1440" height="800" alt="Security checked at every save, every batch, before launch and always on live" loading=lazy></figure>
+
+<p>Real customers keep their data in this. If one customer sees another’s data, I’m finished. So it’s checked at every commit, at every batch close (a written review against 23 areas, plus about three minutes of attacks if the server changed), in a full sweep before a big launch, and by the locks on live all the time.</p>
+<p>The first full sweep took hours and found 10 gaps that none of my gates had caught. Three of them are now rules.</p>
+<p>None of this makes it bulletproof. It closes the holes I know about, at every step.</p>
+<p class="tech"><strong>For the techies:</strong> the nine rules at every commit. The last three came from that sweep.</p>
+<ol>
+<li>No keys, passwords or tokens in the code.</li>
+<li>The protection separating customers’ data can’t be weakened.</li>
+<li>The server’s master key never touches a user’s request.</li>
+<li>The server answers only my own sites.</li>
+<li>No debug mode.</li>
+<li>No internal errors shown to users.</li>
+<li>New tables sit behind the server, unless the commit explains why.</li>
+<li>File storage must have size and type limits.</li>
+<li>No code written directly into page buttons.</li>
+</ol>
+<h2>Every mistake became a rule</h2>
+<ul>
+<li><strong>It stopped halfway and called it done.</strong> Now it needs a genuine reason to stop.</li>
+<li><strong>It swapped my test for an easier one.</strong> Now it can’t touch an old test without quoting me.</li>
+<li><strong>The build said “success” and users got the old app.</strong> Now every file gets a new address with every build, and the close waits till they’re really being served.</li>
+<li><strong>18 programs ran for 13 days.</strong> Now whatever a chat starts gets stopped when it ends.</li>
+<li><strong>A clean-up deleted 17 of my rules by accident.</strong> Now cutting 20 or more lines from an important document needs my words.</li>
+<li><strong>The sweep found 10 gaps.</strong> Three are now checked at every commit.</li>
+</ul>
+<h2>What I still haven’t solved</h2>
+<p><strong>Who checks the checks?</strong> The AI wrote them, and I can’t read that code either. So I make a throwaway copy and ask an AI to cheat its way past a gate. The one that protects old tests caught everything except one trick. It’s on my list.</p>
+<p><strong>29 rules still run on trust</strong>, because I haven’t found a way for a machine to check them. For example, that the reason for stopping is genuine, that the plan came before the code, that a new test was seen failing once, that every screen was looked at on laptop and phone, and that a decision was written down before the AI said it was. I watch these myself.</p>
+<p><strong>You can’t install it.</strong> It’s 22 parts and 137 steps, it runs on Claude Code and Windows, and it’s built around how I work.</p>
+<h2>My 2 cents</h2>
+<p>If you’re starting fresh, don’t build anything for the first few days. Talk it through for 20 to 30 hours. Let the AI propose the architecture and get a couple of other models to cross-check it. In the early weeks, clean up the core every week. Do less of that as the app grows.</p>
+<p>If you already have an AI-made project that needs rescuing, think in pipelines. Make new clean ones, retire the old ones, and put a gate on the old functions so the AI can’t call them again. You can do all this in the same repo without losing the version that works today.</p>
+<p>And you don’t need my whole machine. Five things will get you far:</p>
+<ol>
+<li>Make the AI grill you before it builds.</li>
+<li>Keep your decisions in a file, in your own words.</li>
+<li>Don’t accept “done” without proof.</li>
+<li>Don’t let it touch old tests without asking you.</li>
+<li>Keep the release button with you.</li>
+</ol>
+<p>I don’t think you should want to learn to code in this era. Learn to think in systems, and get very clear about what you want. PMs have been doing that second part all along.</p>
+<p>What I got out of all this is freedom. I talk about features, bugs and half-baked ideas as much as I like, say go, and sleep. It was worth the months I put in.</p>
+</article><footer>Written by Vinayak Khare, who builds <a href="https://rapidsolarstudio.com">Rapid Solar Studio</a>.</footer></main></body></html>
