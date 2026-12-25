@@ -14,7 +14,7 @@ h1,h2{font-family:Caveat,cursive;font-weight:700;text-wrap:balance}
 h1{font-size:clamp(44px,9vw,68px);line-height:1;margin:0 0 14px}h2{font-size:clamp(34px,6.5vw,42px);line-height:1.1;margin:56px 0 12px}
 .sub{font-size:20px;line-height:1.45;color:var(--mut);margin:0 0 18px}.by{font-size:16px;color:var(--mut);margin:0 0 32px}
 p{margin:0 0 18px}a{color:var(--blu);text-underline-offset:3px}li{margin:0 0 9px}ul,ol{padding-left:26px;margin:0 0 22px}
-figure{margin:28px 0}img{display:block;width:100%;height:auto}
+h3{font-size:24px;line-height:1.25;margin:32px 0 12px}figure{margin:28px 0}img{display:block;width:100%;height:auto}
 .tech{background:#eef2fd;padding:14px 18px;border-radius:8px;font-size:16.5px;line-height:1.55}.tech strong{color:var(--blu)}
 footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:16px}
 </style></head><body><main><article>
@@ -137,15 +137,15 @@ footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-siz
 <p class="tech"><strong>For the techies:</strong> a commit that touches an old test needs a TEST-CHANGE line quoting me, or it’s refused. User journeys run in a real browser first, then get turned into fast tests that take milliseconds.</p>
 <h2>Against forgetting, and eating tokens</h2>
 <p>Two hours into a chat, the AI starts forgetting what you agreed on. When a chat gets too long, Claude Code compacts it, meaning it replaces the older part with a summary. Summaries lose details, and it’s always the detail you cared about.</p>
-<p>So nothing important lives in my chats. It’s all in files on my disk:</p>
-<ul>
-<li><strong>Rule book:</strong> how to work on my product.</li>
-<li><strong>Repo map:</strong> every file and function. A script builds it, so neither I nor the AI can get it wrong.</li>
-<li><strong>Spec:</strong> my decisions, in my words.</li>
-<li><strong>State file:</strong> which batches are open.</li>
-<li><strong>Batch file:</strong> the to-do list, with proof.</li>
-</ul>
-<p>There’s also a file that describes how the whole app behaves today, updated as each batch closes. No part of the app can be described twice in it. If two things contradict, it comes to me.</p>
+<h3>Three tiers of memory</h3>
+<p>AI loses things in three ways. The chat gets summarised, my words get paraphrased, and old decisions never get retired. So there’s one tier for each.</p>
+<p><strong>Tier 1: the plan doc. What we’re discussing.</strong> One file where everything I say lands while we’re still talking: specs, bugs, half-baked ideas. The AI is forced to keep updating it.</p>
+<p><em>Why it helps:</em> the chat becomes disposable. It can compact, crash or be closed, and I carry on in a new one.</p>
+<p><strong>Tier 2: the spec. What I’ve decided.</strong> One file per batch. My rulings move here verbatim, with the AI’s own understanding next to them. It builds from this, never from the chat.</p>
+<p><em>Why it helps:</em> hour 12 of a batch works from the same words as hour 1. And if the AI misunderstood me, it shows up before anything is built.</p>
+<p><strong>Tier 3: the app-behaviour file. How the app works today.</strong> One file for the whole app, updated at the end of every batch and audited against the real app, so it never goes stale. Nothing is described twice, and any contradiction comes to me.</p>
+<p><em>Why it helps:</em> nobody has to piece the app together from months of old specs. If a new feature clashes with an old one, I hear about it before a customer does.</p>
+<p>Each tier empties into the next, so the files stay small and the AI reads only what it needs. Beside them sit a few working files: the rule book, a map of every file and function that a script rebuilds, the list of open batches, and each batch’s to-do list with proof.</p>
 <p>Changing or compacting a chat costs me nothing now. And that turned out to save a lot of money. Every message makes the AI re-read the whole chat, so a long chat gets more expensive with each message. I compact at around 500k tokens instead of going towards a million, and a fresh chat starts at about 55k. On the same $100 plan I used to get about 40 hours of AI coding. Now I get 70+.</p>
 <figure><img src="img/token_cost.png" width="1440" height="840" alt="Every message re-reads the chat, so compacting early avoids the extra cost" loading=lazy></figure>
 
