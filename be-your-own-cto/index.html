@@ -145,7 +145,17 @@ footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-siz
 <p><em>Why it helps:</em> hour 12 of a batch works from the same words as hour 1. And if the AI misunderstood me, it shows up before anything is built.</p>
 <p><strong>Tier 3: the app-behaviour file. How the app works today.</strong> One file for the whole app, updated at the end of every batch and audited against the real app, so it never goes stale. Nothing is described twice, and any contradiction comes to me.</p>
 <p><em>Why it helps:</em> nobody has to piece the app together from months of old specs. If a new feature clashes with an old one, I hear about it before a customer does.</p>
-<p>Each tier empties into the next, so the files stay small and the AI reads only what it needs. Beside them sit a few working files: the rule book, a map of every file and function that a script rebuilds, the list of open batches, and each batch’s to-do list with proof.</p>
+<p>Each tier empties into the next, so the files stay small and the AI reads only what it needs. Beside them sit a few working files: the rule book, the list of open batches, and each batch’s to-do list with proof.</p>
+<h3>The code explains itself</h3>
+<p>The three tiers hold what I want. The code itself holds how it works.</p>
+<ul>
+<li><strong>Every file</strong> opens with a note: what its job is, why it exists, and its main functions.</li>
+<li><strong>Every function</strong> carries one too: why it exists, where it sits in the pipeline, what goes in and what comes out.</li>
+<li><strong>The repo map</strong> lists every file and function in one place. A script rebuilds it, so it always matches the code.</li>
+</ul>
+<p>It’s gated. A new file or a changed function without its note doesn’t get committed.</p>
+<p>So a fresh chat never wanders. Tier 3 tells it how a feature behaves today, the repo map tells it where to look, and the notes tell it what each piece does.</p>
+<p><em>Why it helps:</em> most of debugging, and most of building something new, is tracing the pipeline. Here the pipeline never goes undocumented. Any random chat can pick it up quickly, even on a cheaper model, and fix or add to it safely. Your job is to keep the pipelines clean.</p>
 <p>Changing or compacting a chat costs me nothing now. And that turned out to save a lot of money. Every message makes the AI re-read the whole chat, so a long chat gets more expensive with each message. I compact at around 500k tokens instead of going towards a million, and a fresh chat starts at about 55k. On the same $100 plan I used to get about 40 hours of AI coding. Now I get 70+.</p>
 <figure><img src="img/token_cost.png" width="1440" height="840" alt="Every message re-reads the chat, so compacting early avoids the extra cost" loading=lazy></figure>
 
